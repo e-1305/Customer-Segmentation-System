@@ -1,7 +1,7 @@
 # Customer Segmentation System
-### RFM Analysis · K-Means Clustering · Segment Profiling · Lookalike Modeling
+### RFM Analysis · Rule-Based Segmentation · Segment Profiling
 
-> A consulting-grade customer analytics pipeline that transforms raw e-commerce transaction data into actionable business intelligence — built in Google Colab on real UK retail data.
+> A consulting-grade customer analytics pipeline that transforms raw e-commerce transaction data into actionable business intelligence — built on real UK retail data.
 
 ---
 
@@ -19,7 +19,7 @@ This project replaces that one-size-fits-all approach with a **data-driven segme
 
 ## Results
 
-### RFM Segmentation — Online Retail II Dataset (541,909 transactions · 4,338 customers)
+### RFM Segmentation — Online Retail Dataset (541,909 transactions · 4,338 customers)
 
 | Segment | Customers | Revenue Share | Avg Recency | Avg Frequency |
 |---|---|---|---|---|
@@ -34,18 +34,18 @@ This project replaces that one-size-fits-all approach with a **data-driven segme
 
 This is the Pareto Principle in action. Champions last purchased about 14 days ago on average and placed about 9 orders over the year. Targeting them with VIP programs, early access, and personalized outreach has a direct, outsized impact on revenue.
 
-**At-Risk customers represent the highest-ROI recovery opportunity.**
+**At-Risk customers are worth a targeted, low-cost test.**
 
-These 609 customers were once high spenders — they know the brand and have purchased multiple times. A reactivation campaign with a personalized discount is significantly cheaper than acquiring a new customer with equivalent lifetime value.
+These 609 customers already know the brand but last bought about 171 days ago on average. They spent about £1,140 each, against about £2,050 across all customers, so any reactivation discount should be sized to that. Whether it pays back is not measured here.
 
-![Segment Analysis](results/plots/segment_analysis.png)
+![Segment Analysis](notebooks/results/plots/segment_analysis.png)
 
 ---
 
 ## Pipeline Architecture
 
 ```
-Raw Data (Online Retail II .xlsx)
+Raw Data (Online_Retail.xlsx)
         │
         ▼
 [ Data Cleaning ]
@@ -107,22 +107,22 @@ else:                              → Lost
 
 ## Dataset
 
-[Online Retail II — UCI Machine Learning Repository](https://archive.ics.uci.edu/dataset/502/online+retail+ii)
+[Online Retail — UCI Machine Learning Repository](https://archive.ics.uci.edu/dataset/352/online+retail)
 
-Real UK e-commerce transactions from 2009–2011. Contains 541,909 records across invoices, products, quantities, and prices — including canceled orders, missing IDs, and negative quantities that required professional cleaning.
+Real UK e-commerce transactions from December 2010 to December 2011. Contains 541,909 records across invoices, products, quantities, and prices — including canceled orders, missing IDs, and negative quantities that required professional cleaning.
 
 ---
 
 ## How to Run
 
-1. Open the notebook in Google Colab:
-   `notebooks/customer_segmentation_rfm.ipynb`
+```bash
+pip install -r requirements.txt jupyter
+cd notebooks
+jupyter notebook CUSTOMER_SEGMENTATION_SYSTEM.ipynb
+```
 
-2. Mount your Google Drive and place `Online_Retail.xlsx` at:
-   `MyDrive/customer-segmentation/data/Online_Retail.xlsx`
-
-3. Run all cells in order. The notebook will:
-   - Download and clean the dataset
+Run all cells in order. The dataset is already in `notebooks/data/`. The notebook will:
+   - Load and clean the dataset
    - Compute RFM metrics
    - Score and segment all customers
    - Generate and save visualizations
@@ -136,7 +136,7 @@ Real UK e-commerce transactions from 2009–2011. Contains 541,909 records acros
 | Data processing | pandas, numpy |
 | Visualization | matplotlib, seaborn |
 | Storage | pyarrow (Parquet) |
-| Environment | Google Colab |
+| Environment | Jupyter / Google Colab |
 
 ---
 
