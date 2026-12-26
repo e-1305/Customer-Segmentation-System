@@ -7,7 +7,7 @@
 
 ## Business Problem
 
-Most retail and e-commerce businesses treat all customers the same. They send the same promotions, the same emails, the same offers — to Champions who buy every two weeks and to customers who haven't purchased in six months.
+Most retail and e-commerce businesses treat all customers the same. They send the same promotions, the same emails, the same offers — to Champions who bought two weeks ago and to customers who haven't purchased in six months.
 
 This project replaces that one-size-fits-all approach with a **data-driven segmentation system** that answers three questions:
 
@@ -23,16 +23,16 @@ This project replaces that one-size-fits-all approach with a **data-driven segme
 
 | Segment | Customers | Revenue Share | Avg Recency | Avg Frequency |
 |---|---|---|---|---|
-| **Champions** | 1,254 (29%) | ~61% | ~14 days | ~12 orders |
-| Loyal Customers | 596 (14%) | ~22% | ~35 days | ~8 orders |
-| At Risk | 609 (14%) | ~12% | ~130 days | ~5 orders |
-| Lost | 1,879 (43%) | ~5% | ~200+ days | ~1 order |
+| **Champions** | 1,254 (29%) | ~71% | ~14 days | ~9 orders |
+| Loyal Customers | 596 (14%) | ~14% | ~90 days | ~5 orders |
+| At Risk | 609 (14%) | ~8% | ~171 days | ~2 orders |
+| Lost | 1,879 (43%) | ~8% | ~120 days | ~1 order |
 
 ### Key Business Insight
 
-**29% of customers generate ~61% of revenue.**
+**29% of customers generate ~71% of revenue.**
 
-This is the Pareto Principle in action. Champions purchase every 14 days on average and place 12+ orders per year. Targeting them with VIP programs, early access, and personalized outreach has a direct, outsized impact on revenue.
+This is the Pareto Principle in action. Champions last purchased about 14 days ago on average and placed about 9 orders over the year. Targeting them with VIP programs, early access, and personalized outreach has a direct, outsized impact on revenue.
 
 **At-Risk customers represent the highest-ROI recovery opportunity.**
 
